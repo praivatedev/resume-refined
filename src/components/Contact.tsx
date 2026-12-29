@@ -104,7 +104,7 @@ export function Contact() {
           className="rounded-2xl border border-white/10 bg-zinc-900/60 p-6"
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <input name="name" required placeholder="Your name" className={inputClass} />
+            <input name="name" required placeholder="Your name" className={inputClass} disabled />
             <input
               name="email"
               type="email"
