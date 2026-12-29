@@ -4,7 +4,7 @@ import { site } from "../data/site";
 
 const facts = [
   { icon: MapPin, label: "Based in", value: site.location },
-  { icon: Briefcase, label: "Focus", value: "Web apps with React & TypeScript" },
+  { icon: Briefcase, label: "Focus", value: "Sharpening my craft to write senior-level code at ease — fewer hacks, more intention." },
   { icon: BookOpen, label: "Currently", value: "Studying CS50 Computer Science" },
 ];
 
