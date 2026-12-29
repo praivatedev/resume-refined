@@ -3,8 +3,27 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
     image: my-portfolio:latest
     container_name: my-portfolio
     ports:
       - "8080:8080"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: contact-api:latest
+    container_name: contact-api
+    ports:
+      - "8000:8000"
+    environment:
+      MESSAGE_STORE: /app/data/messages.jsonl
+      ALLOWED_ORIGINS: http://localhost:8080,https://resume-refined.onrender.com
+    volumes:
+      - ./backend/data:/app/data
     restart: unless-stopped
