@@ -3,8 +3,11 @@ import { useState, type FormEvent } from "react";
 import { Check, Copy, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { site } from "../data/site";
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 export function Contact() {
   const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
   const copyEmail = async () => {
     await navigator.clipboard.writeText(site.email);
@@ -12,19 +15,47 @@ export function Contact() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const name = data.get("name");
-    const subject = data.get("subject") || `Message from ${name}`;
-    const body = `${data.get("message")}\n\n— ${name} (${data.get("email")})`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      String(subject),
-    )}&body=${encodeURIComponent(body)}`;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get("name") || ""),
+      email: String(data.get("email") || ""),
+      subject: String(data.get("subject") || ""),
+      message: String(data.get("message") || ""),
+      website: String(data.get("website") || ""), // honeypot, humans leave empty
+    };
+
+    const apiUrl = import.meta.env.VITE_API_URL;
+
+    if (!apiUrl) {
+      // No backend configured yet: fall back to the visitor's email app.
+      const subject = payload.subject || `Message from ${payload.name}`;
+      const body = `${payload.message}\n\n— ${payload.name} (${payload.email})`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
+        subject,
+      )}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const res = await fetch(`${apiUrl}/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
   };
 
   const inputClass =
-    "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20";
+    "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20 disabled:opacity-50";
 
   return (
     <section id="contact" className="scroll-mt-20 py-12">
@@ -104,37 +135,68 @@ export function Contact() {
           className="rounded-2xl border border-white/10 bg-zinc-900/60 p-6"
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <input name="name" required placeholder="Your name" className={inputClass} disabled />
+            <input
+              name="name"
+              required
+              minLength={2}
+              placeholder="Your name"
+              className={inputClass}
+              disabled={status === "sending"}
+            />
             <input
               name="email"
               type="email"
               required
               placeholder="Your email"
               className={inputClass}
-              disabled
+              disabled={status === "sending"}
             />
           </div>
           <input
             name="subject"
             placeholder="Subject (optional)"
             className={`${inputClass} mt-4`}
-            disabled
+            disabled={status === "sending"}
           />
           <textarea
             name="message"
             required
+            minLength={10}
             rows={5}
             placeholder="Your message..."
             className={`${inputClass} mt-4 resize-none`}
-            disabled
+            disabled={status === "sending"}
           />
+
+          {/* Honeypot: hidden from humans, bots fill it and get ignored */}
+          <input
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+
           <button
             type="submit"
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:opacity-90 sm:w-auto"
+            disabled={status === "sending"}
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             <Send className="h-4 w-4" />
-            Send Message
+            {status === "sending" ? "Sending..." : "Send Message"}
           </button>
+
+          {status === "sent" && (
+            <p className="mt-4 text-sm font-medium text-emerald-300">
+              Message sent. Thank you, I will get back to you.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="mt-4 text-sm font-medium text-red-300">
+              Something went wrong. Please email me directly at {site.email}.
+            </p>
+          )}
         </form>
       </div>
     </section>
