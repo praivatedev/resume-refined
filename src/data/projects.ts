@@ -27,7 +27,7 @@ export const projects: Project[] = [
         tech: ["React", "TypeScript", "Tailwind CSS", "Supabase", "Africa's Talking", "PWA"],
         featured: true,
         liveUrl: "https://jummotta-app-michaels-projects-4409badb.vercel.app/",
-        githubUrl: "https://github.com/your-username/my-portfolio",
+        githubUrl: "https://github.com/praivatedev/-jummotta-app",
         year: 2026,
         highlights: [
             "QR code scanning to add cars to the queue",
