@@ -111,12 +111,14 @@ export function Contact() {
               required
               placeholder="Your email"
               className={inputClass}
+              disabled
             />
           </div>
           <input
             name="subject"
             placeholder="Subject (optional)"
             className={`${inputClass} mt-4`}
+            disabled
           />
           <textarea
             name="message"
@@ -124,6 +126,7 @@ export function Contact() {
             rows={5}
             placeholder="Your message..."
             className={`${inputClass} mt-4 resize-none`}
+            disabled
           />
           <button
             type="submit"
