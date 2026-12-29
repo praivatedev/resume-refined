@@ -17,7 +17,7 @@ export function About() {
     .toUpperCase();
 
   return (
-    <section id="about" className="scroll-mt-20 py-10">
+    <section id="about" className="scroll-mt-20 py-12">
       <p className="text-sm font-medium uppercase tracking-widest text-emerald-400">
         About Me
       </p>
@@ -25,23 +25,25 @@ export function About() {
         A bit about me
       </h2>
 
-      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[320px_1fr]">
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[240px_1fr]">
         {/* Photo / initials */}
-        <div className="relative mx-auto w-full max-w-xs lg:mx-0">
-          <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-emerald-500/25 to-teal-600/25">
+        <div className="relative mx-auto w-44 sm:w-52 lg:mx-0">
+          {/* Glow behind the photo */}
+          <div className="absolute inset-0 rounded-full bg-emerald-500/25 blur-2xl" />
+          <div className="relative aspect-square overflow-hidden rounded-full border-2 border-emerald-400/40 bg-gradient-to-br from-emerald-500/25 to-teal-600/25 shadow-xl shadow-black/40 ring-4 ring-emerald-400/10">
+            <div className="absolute inset-0 flex items-center justify-center text-5xl font-bold text-emerald-300/70">
+              {initials}
+            </div>
             <img
               src="/profile.jpg"
               alt={site.name}
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
             />
-            <div className="flex h-full items-center justify-center text-6xl font-bold text-emerald-300/70">
-              {initials}
-            </div>
           </div>
-          <div className="absolute -bottom-4 -right-4 rounded-xl border border-emerald-400/30 bg-zinc-900 px-4 py-2 text-sm font-medium text-emerald-300 shadow-lg">
+          <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-400/30 bg-zinc-900 px-4 py-1.5 text-sm font-medium text-emerald-300 shadow-lg">
             {site.role}
           </div>
         </div>
