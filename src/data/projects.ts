@@ -37,21 +37,35 @@ export const projects: Project[] = [
         ],
     },
     {
-        id: "portfolio-website",
-        title: "Developer Portfolio",
-        tagline: "Fast, responsive portfolio built with React and TypeScript",
-        description:
-            "My personal portfolio website showcasing my projects and skills. Built as a static site for instant loading, with all content driven from typed data files so adding a project takes one object.",
-        image: "/projects/portfolio.png",
-        tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "Docker"],
-        featured: false,
-        year: 2026,
-        highlights: [
-            "Data-driven design: projects, skills and links in separate files",
-            "Fully responsive, mobile-first layout",
-            "Packaged with a multi-stage Docker build served by Nginx",
-        ],
-    },
+    id: "portfolio-website",
+    title: "Developer Portfolio",
+    tagline: "Full-stack portfolio with a FastAPI contact API",
+    description:
+        "My personal portfolio website showcasing my projects and skills. The React and TypeScript frontend is content-driven from typed data files, while contact form submissions are handled by a separate FastAPI backend with validation, spam protection and automated tests. Both services are containerised and run together with Docker Compose.",
+    image: "/projects/portfolio.png",
+    tech: [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vite",
+        "Python",
+        "FastAPI",
+        "Pytest",
+        "Docker",
+        "Docker Compose",
+        "Nginx",
+    ],
+    featured: false,
+    year: 2026,
+    highlights: [
+        "Data-driven design: projects, skills and links managed in separate typed files",
+        "FastAPI contact API with Pydantic validation and honeypot spam protection",
+        "CORS restricted to approved frontend origins",
+        "Automated backend tests covering valid submissions, validation errors and spam detection",
+        "Frontend and backend containerised separately and orchestrated with Docker Compose",
+        "Fully responsive, mobile-first layout served by Nginx",
+    ],
+},
     // TODO: copy the block above to add your next project.
     // Remember: unique id, screenshot in public/projects/, real links.
 ];
@@ -59,3 +73,5 @@ export const projects: Project[] = [
 // Helpers so components don't repeat this logic
 export const featuredProject = projects.find((p) => p.featured);
 export const otherProjects = projects.filter((p) => !p.featured);
+
+
